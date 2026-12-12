@@ -1,0 +1,11 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const message = "ページが見つかりません";
+---
+
+<SiteLayout title={`${message} | My Portfolio`} description={message}>
+  <section class="bg-gray-100 p-10 text-center">
+    <h1 class="text-4xl font-bold">{message}</h1>
+  </section>
+</SiteLayout>

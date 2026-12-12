@@ -1,0 +1,152 @@
+name: Portfolio
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "29 2 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: portfolio-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  quality:
+    name: Build and Playwright
+    if: github.event_name != 'schedule'
+    needs: [dependencies, workflow-security, secrets]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          no-cache: true
+      - run: bun ci --ignore-scripts
+      - run: bun run check
+      - run: bun --bun playwright install --with-deps chromium webkit
+      - run: bun run test:e2e
+      - name: Upload tested build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: dist
+
+  dependencies:
+    name: Dependency audit
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          no-cache: true
+      - run: bun audit
+
+  workflow-security:
+    name: Workflow security
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          args: --verify --fail-on-warning
+      - uses: zizmorcore/zizmor-action@v0.9.2
+        with:
+          advanced-security: false
+          annotations: true
+          strict-collection: true
+          persona: pedantic
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan Git history
+        uses: docker://ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+        with:
+          args: git --redact --log-opts=--all .
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: /github/workspace
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: quality
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      pages: write # Publish the tested artifact to GitHub Pages.
+      id-token: write # Request the OIDC token required by deploy-pages.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page-url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1
+
+  smoke:
+    name: Check published URLs
+    needs: deploy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Verify the published home and legacy category URLs
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page-url }}
+        run: |
+          base="${SITE_URL%/}"
+          check_page() {
+            local path="$1" title="$2" response
+            response="$(curl --fail --silent --show-error --location \
+              --proto '=https' --proto-redir '=https' --max-time 15 \
+              --retry 3 --retry-all-errors --write-out '\n%{http_code}' "${base}${path}")"
+            if [[ "${response##*$'\n'}" != 200 || "$response" != *"<title>${title}</title>"* ]]; then
+              echo "Unexpected response for ${base}${path}"
+              return 1
+            fi
+          }
+          check_page / "My Portfolio"
+          check_page /personal-dev "個人開発 | My Portfolio"
+          check_page /team-dev "チーム開発 | My Portfolio"
+          check_page /small-program "細かいプログラム | My Portfolio"
+          check_page /test-program "テスト系のプログラム | My Portfolio"
