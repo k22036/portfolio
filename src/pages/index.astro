@@ -1,0 +1,52 @@
+---
+import { categories } from "../categories";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="My Portfolio"
+  description="k22036のポートフォリオ。個人開発、チーム開発、細かいプログラム、技術検証を紹介します。"
+>
+  <section class="bg-gray-100 px-4 py-20">
+    <div class="container mx-auto">
+      <h1 class="sr-only">My Portfolio</h1>
+      <p class="mb-2">
+        <a
+          href="https://github.com/k22036"
+          class="text-blue-700 hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHubのプロフィール
+        </a>
+      </p>
+      <p class="pb-10">
+        <a
+          href="https://github.com/k22036?tab=repositories"
+          class="text-blue-700 hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHubのリポジトリ
+        </a>
+      </p>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {categories.map(({ slug, title, description }) => (
+          <article class="rounded-lg bg-white p-6 shadow-lg">
+            <h2 class="mb-4 text-2xl font-bold">{title}</h2>
+            <p class="mb-4">{description}</p>
+            <a
+              href={`${base}${slug}/`}
+              class="text-blue-700 hover:underline"
+              aria-label={`${title}のプロジェクトを見る`}
+            >
+              プロジェクトを見る
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,47 @@
+---
+import { buildTime } from "../build-info";
+import "../index.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const home = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={description}>
+    <link rel="icon" href={`${home}favicon.ico`}>
+    <link rel="canonical" href={canonical.href}>
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen text-gray-900">
+    <header class="bg-gray-800 p-4">
+      <nav
+        class="container mx-auto flex items-center justify-between gap-4"
+        aria-label="メインナビゲーション"
+      >
+        <div>
+          <span class="text-lg font-bold text-white">My Portfolio</span>
+          <p class="mt-1 text-xs text-gray-300">
+            最終更新{" "}
+            <time class="whitespace-nowrap" datetime={buildTime.iso}>
+              {buildTime.jst} JST
+            </time>
+          </p>
+        </div>
+        <a href={home} class="mx-4 text-gray-300 hover:text-white">Home</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
