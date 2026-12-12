@@ -53,9 +53,8 @@ class ProjectCard {
     return this.summary.click();
   }
 
-  async toggleWithKeyboard() {
-    await this.summary.focus();
-    await this.summary.press("Enter");
+  toggleWithKeyboard() {
+    return this.summary.press("Enter");
   }
 
   async expectRepositoryLinkVisible(url: string) {
