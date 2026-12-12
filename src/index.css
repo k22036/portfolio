@@ -1,19 +1,116 @@
 @import "tailwindcss";
 
+@theme {
+  --color-canvas: #faf9f5;
+  --color-paper-dark: #efede6;
+  --color-ink: #272824;
+  --color-muted: #55574e;
+  --color-line: #d9d8cf;
+  --color-line-strong: #92958a;
+  --color-accent: #315847;
+  --color-highlight: #dce8dd;
+
+  --font-sans:
+    "Hiragino Kaku Gothic ProN", "Noto Sans", "Yu Gothic", Meiryo, system-ui,
+    sans-serif;
+  --font-serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+@layer base {
+  html {
+    @apply bg-canvas text-ink scheme-light;
+  }
+
+  h1,
+  h2 {
+    @apply font-serif font-bold;
+  }
+
+  h1 {
+    @apply text-3xl sm:text-5xl;
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
+
+  ::selection {
+    @apply bg-highlight text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-11/12 max-w-5xl;
+}
+
 @layer components {
-  .project-copy :is(h3, p, ul) {
-    @apply mb-4;
+  .skip-link {
+    @apply sr-only;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only absolute top-2 left-4 z-10 bg-accent px-4 py-2 text-white;
+  }
+
+  .text-link:hover,
+  .project-link:hover .project-title,
+  .project-toggle:hover .project-title {
+    @apply text-accent underline underline-offset-2;
+  }
+
+  .project-title {
+    @apply font-bold;
+  }
+
+  .project-image {
+    @apply aspect-video shrink-0 border border-line bg-paper-dark object-contain p-1;
+  }
+
+  .project-toggle {
+    @apply flex cursor-pointer list-none items-center gap-4 py-4;
+  }
+
+  .project-toggle::-webkit-details-marker {
+    @apply hidden;
+  }
+
+  .project-toggle::after {
+    @apply mr-3 size-2 shrink-0 rotate-45 border-r-2 border-b-2 text-accent content-[''];
+  }
+
+  details[open] > .project-toggle::after {
+    @apply rotate-225;
+  }
+
+  .category-nav a {
+    @apply block border-b-2 border-transparent py-2 text-sm text-muted;
+  }
+
+  .category-nav a[aria-current="page"] {
+    @apply border-accent font-semibold text-accent;
+  }
+
+  .project-copy {
+    @apply mt-4 max-w-3xl wrap-anywhere text-sm leading-7 text-muted;
+  }
+
+  .project-copy > * + * {
+    @apply mt-3;
   }
 
   .project-copy h3 {
-    @apply font-semibold;
+    @apply font-bold text-ink;
   }
 
   .project-copy ul {
-    @apply list-disc pl-5;
+    @apply list-disc ps-5;
   }
 
   .project-copy a {
-    @apply text-blue-700 hover:underline;
+    @apply text-accent underline underline-offset-2;
   }
 }

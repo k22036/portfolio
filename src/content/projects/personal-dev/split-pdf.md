@@ -3,6 +3,7 @@
 title: "PDFの結合，抽出ができるアプリケーション"
 category: personal-dev
 order: 4
+summary: "複数の PDF を好きな順番で結合したり、必要なページだけを抜き出したりできるアプリ。"
 screenshots:
 
 - image: "../../../images/split-pdf.png"

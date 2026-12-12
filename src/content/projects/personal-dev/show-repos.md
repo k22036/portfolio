@@ -3,6 +3,7 @@
 title: "GitHubのpublicなリポジトリを確認できるアプリケーション"
 category: personal-dev
 order: 3
+summary: "Octokit で取得した GitHub の公開リポジトリを一覧表示するアプリ。"
 repository: "https://github.com/k22036/show-repos"
 screenshots:
 

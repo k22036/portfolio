@@ -3,6 +3,7 @@
 title: "ReactでFCMを利用するための検証用リポジトリ"
 category: test-program
 order: 1
+summary: "React から Firebase Cloud Messaging を使い、ブラウザへのプッシュ通知を検証。"
 repository: "https://github.com/k22036/fcm-test-react"
 ---
 

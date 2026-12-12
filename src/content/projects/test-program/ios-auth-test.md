@@ -3,6 +3,7 @@
 title: "iosからサーバーの認証を利用できるかの検証用リポジトリ"
 category: test-program
 order: 4
+summary: "iOS アプリから Flask サーバーを経由し、Firebase Authentication でユーザー登録を検証。"
 repository: "https://github.com/k22036/ios-auth-test"
 ---
 

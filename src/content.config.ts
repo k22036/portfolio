@@ -11,6 +11,8 @@ export const collections = {
         title: z.string().min(1),
         category: z.enum(categories.map(({ slug }) => slug)),
         order: z.number().int().positive(),
+        summary: z.string().min(1).optional(),
+        featured: z.number().int().positive().optional(),
         repository: z.url({ protocol: /^https$/ }).optional(),
         screenshots: z
           .array(z.object({ image: image(), alt: z.string().min(1) }))

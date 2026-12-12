@@ -3,6 +3,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 const timestampSelector = "time";
 const lastUpdatedSelector = `p:has(${timestampSelector})`;
 const utcTimestampPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
+const lastUpdatedLabel = "最終更新";
 const jstAbbreviation = "JST";
 const jstFormatter = new Intl.DateTimeFormat("ja-JP", {
   dateStyle: "medium",
@@ -18,7 +19,7 @@ export class SiteHeader {
     this.header = page.getByRole("banner");
   }
 
-  async expectLastUpdated(label: string) {
+  async expectLastUpdated() {
     const lastUpdated = this.header.locator(lastUpdatedSelector);
     const timestamp = lastUpdated.locator(timestampSelector);
     await expect(timestamp).toBeVisible();
@@ -29,7 +30,7 @@ export class SiteHeader {
     expect(isoTimestamp).toMatch(utcTimestampPattern);
     const displayedTime = jstFormatter.format(new Date(isoTimestamp));
     await expect(lastUpdated).toHaveText(
-      `${label} ${displayedTime} ${jstAbbreviation}`,
+      `${lastUpdatedLabel} ${displayedTime} ${jstAbbreviation}`,
     );
 
     return isoTimestamp;
