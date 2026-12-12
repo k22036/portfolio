@@ -7,7 +7,7 @@ summary: "React アプリのビルドと GitHub Pages へのデプロイを GitH
 repository: "https://github.com/k22036/react-gh-pages-test"
 ---
 
-### 使用技術
+#### 使用技術
 
 - React
 

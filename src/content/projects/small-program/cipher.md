@@ -7,7 +7,7 @@ summary: "英字列を1文字ずつ暗号化・復号する Python プログラ�
 repository: "https://github.com/k22036/cipher"
 ---
 
-### 使用技術
+#### 使用技術
 
 - 言語: python
 

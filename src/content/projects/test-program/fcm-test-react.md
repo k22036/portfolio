@@ -7,7 +7,7 @@ summary: "React から Firebase Cloud Messaging を使い、ブラウザへの�
 repository: "https://github.com/k22036/fcm-test-react"
 ---
 
-### 使用技術
+#### 使用技術
 
 React, Firebase
 

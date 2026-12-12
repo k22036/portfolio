@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
 const pageHeadingLevel = 1;
+const projectHeadingLevel = 3;
 const homeLinkName = "k22036 ホーム";
 const projectCardSelector = "details";
 const projectSummarySelector = "summary";
@@ -36,7 +37,11 @@ export class CategoryPage {
   project(title: string) {
     const summary = this.page.locator(projectSummarySelector);
     const card = this.page.locator(projectCardSelector).filter({
-      has: summary.getByText(title, { exact: true }),
+      has: summary.getByRole("heading", {
+        name: title,
+        exact: true,
+        level: projectHeadingLevel,
+      }),
     });
     return new ProjectCard(card);
   }

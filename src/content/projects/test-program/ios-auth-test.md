@@ -7,7 +7,7 @@ summary: "iOS アプリから Flask サーバーを経由し、Firebase Authenti
 repository: "https://github.com/k22036/ios-auth-test"
 ---
 
-### 使用技術
+#### 使用技術
 
 - 言語: python, Swift
 - フレームワーク: Flask

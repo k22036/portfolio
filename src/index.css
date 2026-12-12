@@ -102,7 +102,7 @@
     @apply mt-3;
   }
 
-  .project-copy h3 {
+  .project-copy h4 {
     @apply font-bold text-ink;
   }
 
