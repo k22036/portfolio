@@ -1,4 +1,5 @@
 ---
+import { buildTime } from "../build-info";
 import "../index.css";
 
 interface Props {
@@ -27,7 +28,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         class="container mx-auto flex items-center justify-between gap-4"
         aria-label="メインナビゲーション"
       >
-        <span class="text-lg font-bold text-white">My Portfolio</span>
+        <div>
+          <span class="text-lg font-bold text-white">My Portfolio</span>
+          <p class="mt-1 text-xs text-gray-300">
+            最終更新{" "}
+            <time class="whitespace-nowrap" datetime={buildTime.iso}>
+              {buildTime.jst} JST
+            </time>
+          </p>
+        </div>
         <a href={home} class="mx-4 text-gray-300 hover:text-white">Home</a>
       </nav>
     </header>

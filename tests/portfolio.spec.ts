@@ -2,10 +2,12 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { CategoryPage } from "./pages/category-page";
 import { HomePage } from "./pages/home-page";
+import { SiteHeader } from "./pages/site-header";
 
 const homePath = "/portfolio/";
 const homeTitle = "My Portfolio";
 const categoryLinkText = "プロジェクトを見る";
+const lastUpdatedLabel = "最終更新";
 const httpOkStatus = 200;
 const expectedAccessibilityViolations = [] as const;
 
@@ -16,6 +18,10 @@ const categoryRoutes = [
   ["small-program", "細かいプログラム"],
   ["test-program", "テスト系のプログラム"],
 ] as const;
+const subpagePaths = [
+  ...categoryRoutes.map(([slug]) => `${homePath}${slug}/`),
+  `${homePath}404.html`,
+];
 
 const chatProject = {
   title: "チャットアプリケーション",
@@ -50,6 +56,20 @@ test.describe("category pages", () => {
       await category.expectHeadingVisible(title);
     });
   });
+});
+
+test("shows the same last-updated time in every page header", async ({
+  page,
+}) => {
+  const header = new SiteHeader(page);
+  await page.goto(homePath);
+  const homeTimestamp = await header.expectLastUpdated(lastUpdatedLabel);
+
+  for (const path of subpagePaths) {
+    await page.goto(path);
+    const timestamp = await header.expectLastUpdated(lastUpdatedLabel);
+    expect(timestamp).toBe(homeTimestamp);
+  }
 });
 
 test("links to all categories and back home", async ({ page }) => {
