@@ -6,9 +6,7 @@ order: 3
 repository: "https://github.com/nanocom2024/nanoRelation_Server"
 ---
 
-### 使用技術
-
-          クラウド
+### クラウド側の使用技術
 
 - 言語: python
 - フレームワーク: Flask
