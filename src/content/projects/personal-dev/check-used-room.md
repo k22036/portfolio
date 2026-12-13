@@ -9,9 +9,9 @@ repository: "https://github.com/k22036/check-used-room"
 screenshots:
 
 - image: "../../../images/check-room-home.png"
-  alt: "教室の使用状況を確認するアプリのトップ画面"
+  alt: "教室名で検索できる教室一覧"
 - image: "../../../images/check-room-page.png"
-  alt: "教室の使用状況一覧"
+  alt: "14－302（八草）の詳細画面。後期の月曜2限にWebプログラミング基礎、3限に確率統計を表示している。"
 
 ---
 
