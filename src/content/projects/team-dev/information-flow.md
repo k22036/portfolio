@@ -3,9 +3,10 @@
 title: "情報流の考え方を用いたシステム（研究）"
 category: team-dev
 order: 4
+summary: "IoT デバイス間でデータをリアルタイムに共有する研究プロジェクト。主にバグ修正を担当。"
 ---
 
-### 使用技術
+#### 使用技術
 
 Go, Next.js, Firebase, Dockerなど
 

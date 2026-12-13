@@ -3,10 +3,11 @@
 title: "すれ違い通信ができるサービス（開発中）"
 category: team-dev
 order: 3
+summary: "ビーコンを使ったすれ違い通信サービスで、認証やデータの保存などクラウド側の処理を担当。"
 repository: "https://github.com/nanocom2024/nanoRelation_Server"
 ---
 
-### クラウド側の使用技術
+#### クラウド側の使用技術
 
 - 言語: python
 - フレームワーク: Flask

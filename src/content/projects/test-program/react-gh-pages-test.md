@@ -3,10 +3,11 @@
 title: "ReactをGitHub Pagesにデプロイするための検証用リポジトリ"
 category: test-program
 order: 2
+summary: "React アプリのビルドと GitHub Pages へのデプロイを GitHub Actions で検証。"
 repository: "https://github.com/k22036/react-gh-pages-test"
 ---
 
-### 使用技術
+#### 使用技術
 
 - React
 

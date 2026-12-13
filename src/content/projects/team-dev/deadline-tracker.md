@@ -3,6 +3,8 @@
 title: "課題の管理ができるアプリケーション"
 category: team-dev
 order: 2
+summary: "締切のカウントダウンと通知がある課題管理アプリ。データベースまわりと検索・並べ替えを担当しました。"
+featured: 1
 repository: "https://github.com/2023AIT-OOP2-G02/Deadline_Memo_web_app"
 screenshots:
 
@@ -11,7 +13,7 @@ screenshots:
 
 ---
 
-### 使用技術
+#### 使用技術
 
 - 言語: python
 - フレームワーク: Flask

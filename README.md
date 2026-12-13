@@ -32,6 +32,7 @@ bun audit
 `src/content/projects/<カテゴリ>/<プロジェクト名>.md` にMarkdownを追加します。既存のMarkdownファイルをひな形にできます。
 
 - `title` にプロジェクト名、`category` にカテゴリ、`order` にカテゴリ内の表示順を設定します。
+- `summary` を設定すると、詳細を開く前の一覧に短い概要を表示します。トップページに掲載する場合は `featured` に表示順を指定できます。
 - 公開リポジトリがある場合は `repository` にHTTPSのURLを設定します。省略すると「非公開」と表示します。
 - スクリーンショットは `src/images/` に置き、`screenshots` にMarkdownファイルからの相対パスと代替テキストを設定します。
 

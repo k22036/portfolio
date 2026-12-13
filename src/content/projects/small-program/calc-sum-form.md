@@ -3,6 +3,7 @@
 title: "選択項目のvalueの合計を表示するプログラム"
 category: small-program
 order: 1
+summary: "フォームで選んだ項目の値をリアルタイムに集計する JavaScript のプログラム。"
 repository: "https://github.com/k22036/calc-sum-form"
 screenshots:
 
@@ -11,7 +12,7 @@ screenshots:
 
 ---
 
-### 使用技術
+#### 使用技術
 
 - 言語: JavaScript
 

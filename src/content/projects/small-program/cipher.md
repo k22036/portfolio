@@ -3,10 +3,11 @@
 title: "シーザー暗号をCBCモードで暗号化，復号できるプログラム"
 category: small-program
 order: 3
+summary: "英字列を1文字ずつ暗号化・復号する Python プログラム。シーザー暗号と XOR を組み合わせ、直前の暗号文字のコードを次の文字の処理に使う。"
 repository: "https://github.com/k22036/cipher"
 ---
 
-### 使用技術
+#### 使用技術
 
 - 言語: python
 

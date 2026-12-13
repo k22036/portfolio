@@ -3,6 +3,8 @@
 title: "教室の使用状況を確認できるアプリケーション"
 category: personal-dev
 order: 2
+summary: "大学のシラバスから時間割データを取得し、教室の使用状況を確認できるようにしました。"
+featured: 3
 repository: "https://github.com/k22036/check-used-room"
 screenshots:
 
@@ -13,7 +15,7 @@ screenshots:
 
 ---
 
-### 使用技術
+#### 使用技術
 
 - Next.js
 

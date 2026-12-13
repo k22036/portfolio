@@ -7,46 +7,73 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, repository, screenshots } = project.data;
+const { title, repository, screenshots, summary } = project.data;
 const { Content } = await render(project);
+const thumbnail = screenshots[0];
+const id = `project-${project.id}`;
+const titleId = `title-${id}`;
+const screenshotSizes =
+  screenshots.length === 1
+    ? "(min-width: 53rem) 48rem, 92vw"
+    : "(min-width: 40rem) 44vw, 92vw";
 ---
 
-<details class="group my-10 rounded-lg bg-gray-100 p-6 shadow-lg">
-  <summary class="block cursor-pointer">
-    <h2 class="flex items-start justify-between gap-4 text-2xl font-bold">
-      <span class="min-w-0 wrap-break-word">{title}</span>
-      <span
-        class="shrink-0 text-base font-normal text-blue-700 group-hover:underline"
-        aria-hidden="true"
-      >
-        <span class="group-open:hidden">Show</span>
-        <span class="hidden group-open:inline">Hide</span>
+<details class="border-line target:border-accent scroll-mt-4 border-t" id={id}>
+  <summary class="project-toggle">
+    <h3
+      class="flex min-w-0 flex-1 items-center gap-4"
+      aria-labelledby={titleId}
+    >
+      {thumbnail && (
+        <Image
+          class="project-image hidden w-28 sm:block"
+          src={thumbnail.image}
+          alt=""
+          width={240}
+          loading="lazy"
+        />
+      )}
+      <span class="min-w-0">
+        <span class="project-title" id={titleId}>{title}</span>
+        {summary && (
+          <span class="text-muted mt-1 block text-sm leading-relaxed">
+            {summary}
+          </span>
+        )}
       </span>
-    </h2>
+    </h3>
   </summary>
-  <div class="mt-4">
+  <div class="pb-5">
     {repository ? (
       <a
         href={repository}
         target="_blank"
         rel="noopener noreferrer"
-        class="wrap-anywhere text-blue-700 hover:underline"
+        class="text-link text-accent text-sm font-bold underline"
       >
-        {repository}
+        ソースコードを見る <span aria-hidden="true">↗</span>
       </a>
     ) : (
-      <p>非公開</p>
+      <p class="bg-paper-dark text-muted w-fit px-2 py-1 text-sm font-bold">
+        非公開
+      </p>
     )}
-    <div class="project-copy mt-4">
+    <div class="project-copy">
       <Content />
     </div>
-    {screenshots.map(({ image, alt }) => (
-      <Image
-        src={image}
-        alt={alt}
-        layout="constrained"
-        class="mb-4 h-auto max-w-full object-cover"
-      />
-    ))}
+    {screenshots.length > 0 && (
+      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        {screenshots.map(({ image, alt }) => (
+          <Image
+            class="bg-paper-dark w-full p-2 only:col-span-full only:max-w-3xl"
+            src={image}
+            alt={alt}
+            layout="constrained"
+            width={1000}
+            sizes={screenshotSizes}
+          />
+        ))}
+      </div>
+    )}
   </div>
 </details>

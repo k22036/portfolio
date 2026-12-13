@@ -1,12 +1,15 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
 const pageHeadingLevel = 1;
-const homeLinkName = "Home";
+const projectHeadingLevel = 3;
+const homeLinkName = "k22036 ホーム";
 const projectCardSelector = "details";
 const projectSummarySelector = "summary";
+const projectToggleKey = "Enter";
 const privateProjectLabel = "非公開";
 const privateProjectLinkCount = 0;
 const unloadedImageWidth = 0;
+const repositoryLinkName = "ソースコードを見る";
 
 export class CategoryPage {
   private readonly page: Page;
@@ -15,8 +18,8 @@ export class CategoryPage {
     this.page = page;
   }
 
-  goto(slug: string) {
-    return this.page.goto(`${slug}/`);
+  goto(path: string) {
+    return this.page.goto(path);
   }
 
   async expectHeadingVisible(title: string) {
@@ -34,7 +37,11 @@ export class CategoryPage {
   project(title: string) {
     const summary = this.page.locator(projectSummarySelector);
     const card = this.page.locator(projectCardSelector).filter({
-      has: summary.getByText(title, { exact: true }),
+      has: summary.getByRole("heading", {
+        name: title,
+        exact: true,
+        level: projectHeadingLevel,
+      }),
     });
     return new ProjectCard(card);
   }
@@ -54,17 +61,17 @@ class ProjectCard {
   }
 
   toggleWithKeyboard() {
-    return this.summary.press("Enter");
+    return this.summary.press(projectToggleKey);
   }
 
   async expectRepositoryLinkVisible(url: string) {
-    const link = this.repositoryLink(url);
+    const link = this.repositoryLink();
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", url);
   }
 
-  async expectRepositoryLinkHidden(url: string) {
-    await expect(this.repositoryLink(url)).toBeHidden();
+  async expectRepositoryLinkHidden() {
+    await expect(this.repositoryLink()).toBeHidden();
   }
 
   async expectScreenshotLoaded(alt: string) {
@@ -89,7 +96,10 @@ class ProjectCard {
     );
   }
 
-  private repositoryLink(url: string) {
-    return this.card.getByRole("link", { name: url, exact: true });
+  private repositoryLink() {
+    return this.card.getByRole("link", {
+      name: repositoryLinkName,
+      exact: true,
+    });
   }
 }

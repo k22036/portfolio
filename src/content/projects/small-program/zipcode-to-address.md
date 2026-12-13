@@ -3,10 +3,11 @@
 title: "郵便番号から住所を表示するwebアプリケーション"
 category: small-program
 order: 2
+summary: "郵便番号をもとに住所を検索し、地図へのリンクを表示する Web アプリ。"
 repository: "https://github.com/k22036/zipcode_to_address"
 ---
 
-### 使用技術
+#### 使用技術
 
 - 言語: python
 - フレームワーク: Flask
