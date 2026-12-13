@@ -2,7 +2,7 @@
 
 title: "チャットアプリケーション"
 category: personal-dev
-order: 1
+order: 2
 summary: "ユーザー登録とルーム機能を備えた、複数人で使えるチャットアプリ。"
 repository: "https://github.com/k22036/final-chat-app"
 screenshots:

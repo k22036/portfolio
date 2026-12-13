@@ -2,7 +2,7 @@
 
 title: "簡単な操作で利用できるプラン提案アプリケーション"
 category: team-dev
-order: 1
+order: 2
 summary: "質問への回答に合わせてプランを提案するアプリ。都道府県を選べる地図と、ルーティングの土台を担当しました。"
 featured: 2
 screenshots:
