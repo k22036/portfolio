@@ -21,7 +21,7 @@ const subpagePaths = [...categoryRoutes.map(({ path }) => path), notFoundPath];
 const chatProject = {
   title: "チャットアプリケーション",
   repositoryUrl: "https://github.com/k22036/final-chat-app",
-  screenshotAlt: "チャットアプリのトップ画面",
+  screenshotAlt: "最近のトークと登録ユーザーの一覧が並ぶログイン後のホーム画面",
 } as const;
 const nifupotiProject = {
   title: "簡単な操作で利用できるプラン提案アプリケーション",
