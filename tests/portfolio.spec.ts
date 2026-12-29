@@ -28,7 +28,7 @@ const nifupotiProject = {
   screenshotAlt: "ニフティぽちぽちの画面",
 } as const;
 const expectedFeaturedOrder = [
-  "課題の管理ができるアプリケーション",
+  "課題の締切を管理する Web アプリ",
   nifupotiProject.title,
 ] as const;
 const privateProjectTitle = "PDFの結合，抽出ができるアプリケーション";
