@@ -24,8 +24,9 @@ const chatProject = {
   screenshotAlt: "最近のトークと登録ユーザーの一覧が並ぶログイン後のホーム画面",
 } as const;
 const nifupotiProject = {
-  title: "簡単な操作で利用できるプラン提案アプリケーション",
-  screenshotAlt: "ニフティぽちぽちの画面",
+  title: "ニフぽち｜光回線プラン提案アプリ",
+  screenshotAlt:
+    "一戸建てかマンションかを選ぶ質問画面。回線の提供情報と残りの質問数を表示",
 } as const;
 const expectedFeaturedOrder = [
   "課題の締切を管理する Web アプリ",
