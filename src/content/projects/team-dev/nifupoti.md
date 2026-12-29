@@ -2,7 +2,7 @@
 
 title: "ニフぽち｜光回線プラン提案アプリ"
 category: team-dev
-order: 2
+order: 3
 summary: "お住まいの地域を選び、質問に答えると光回線のプランが提案されます。都道府県の選択画面と画面遷移の土台を担当しました。"
 featured: 2
 screenshots:

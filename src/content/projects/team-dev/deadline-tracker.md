@@ -2,7 +2,7 @@
 
 title: "課題の締切を管理する Web アプリ"
 category: team-dev
-order: 1
+order: 2
 summary: "締切までの残り時間を色分けし、締切が近づくと通知します。データベース操作と課題の検索・並べ替えを担当しました。"
 featured: 1
 repository: "https://github.com/2023AIT-OOP2-G02/Deadline_Memo_web_app"

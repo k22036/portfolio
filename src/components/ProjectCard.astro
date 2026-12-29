@@ -12,6 +12,9 @@ const { Content } = await render(project);
 const thumbnail = screenshots[0];
 const id = `project-${project.id}`;
 const titleId = `title-${id}`;
+const portraitGallery = screenshots.every(
+  ({ image }) => image.height > image.width,
+);
 const screenshotSizes =
   screenshots.length === 1
     ? "(min-width: 53rem) 48rem, 92vw"
@@ -62,15 +65,27 @@ const screenshotSizes =
       <Content />
     </div>
     {screenshots.length > 0 && (
-      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div
+        class:list={[
+          "mt-6 gap-5",
+          portraitGallery
+            ? "flex flex-wrap justify-center sm:justify-start"
+            : "grid sm:grid-cols-2",
+        ]}
+      >
         {screenshots.map(({ image, alt }) => (
           <Image
-            class="bg-paper-dark w-full p-2 only:col-span-full only:max-w-3xl"
+            class:list={[
+              "bg-paper-dark w-full p-2",
+              portraitGallery
+                ? "max-w-60"
+                : "only:col-span-full only:max-w-3xl",
+            ]}
             src={image}
             alt={alt}
             layout="constrained"
-            width={1000}
-            sizes={screenshotSizes}
+            width={portraitGallery ? 720 : 1000}
+            sizes={portraitGallery ? "min(92vw, 15rem)" : screenshotSizes}
           />
         ))}
       </div>
