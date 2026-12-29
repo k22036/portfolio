@@ -1,18 +1,44 @@
 ---
 
-title: "すれ違い通信ができるサービス（開発中）"
+title: "nanoRelation｜すれ違い通信と子どもの見守り"
 category: team-dev
-order: 3
-summary: "ビーコンを使ったすれ違い通信サービスで、認証やデータの保存などクラウド側の処理を担当。"
+order: 1
+summary: "友人とのすれ違いや、子どもが保護者から離れたことを通知する IoT システム。サーバー実装に加え、iOS アプリの通信・検知・通知を担当しました。"
 repository: "https://github.com/nanocom2024/nanoRelation_Server"
+screenshots:
+
+- image: "../../../images/nano-relation-street-pass.png"
+  alt: "すれ違いを検知し、「誰かとすれ違いました」と表示する iOS アプリの画面"
+- image: "../../../images/nano-relation-child-alert.png"
+  alt: "「子供が離れました」と表示する保護者の見守り画面"
+
 ---
 
-#### クラウド側の使用技術
+子どもの見守りと友人とのすれ違い検知を組み合わせた IoT システム「nanoRelation」を 3 人のチームで開発しました。小型 IoT デバイスの Leafony、iOS アプリ、サーバーで構成され、2024 年の第 5 回ナノコン応用コンテストで奨励賞を受賞しました。
 
-- 言語: python
-- フレームワーク: Flask
-- データベース: MongoDB
+#### 開発背景
 
-このアプリケーションは，すれ違い通信を実現するために開発中である．すれ違い通信と共に，迷子の検知も行う予定である．このサービスは，クラウド，クライアント，デバイスの3つの要素で構成されている．クラウドは，ユーザーの認証やデータの検証，保存を行う．クライアントは，iosのアプリケーションを想定しており，ユーザーがアプリケーションの設定を行なったり，情報の確認を行える．デバイスは，ビーコンを出して，ユーザーの位置を知らせる．
+行方不明者数が 2023 年まで 3 年連続で増加したことを背景に、周囲の人が迷子に気づける仕組みを考えました。
 
-私は，主にクラウドを担当しています．データベース周り，認証周り，アプリケーション処理周りを実装しています．認証には，Firebase Authenticationを使用しています．
+迷子の検知には近くにアプリの利用者が必要です。Zenly などの位置情報共有アプリの普及に着目し、普段から使ってもらえるよう、友人とのすれ違い通知を加えました。
+
+#### 友人とのすれ違い検知
+
+位置情報の共有を抑えるため、友人の接近は Leafony が発信する iBeacon で検知します。iOS アプリは、受信したビーコンの識別情報（Major・Minor）をサーバーから事前に同期したデータと端末内で照合し、登録済みの友人とすれ違ったときに通知します。
+
+#### 子どもの見守り
+
+見守り中は、子どもが携帯する Leafony と保護者の iPhone を Bluetooth Low Energy（BLE）で接続します。接続が切れると保護者に通知が届き、Leafony は通常時とは別の UUID で迷子検知用の iBeacon を発信します。周囲の利用者のアプリは UUID で信号を見分け、近くに迷子がいることを知らせます。保護者はアプリで検知履歴を確認し、共有された検知地点を Google マップで開けます。
+
+#### 担当した実装
+
+サーバー側では、Python と Flask で API を実装しました。Firebase Authentication を使った認証、Leafony のペアリングと iBeacon 識別情報の割り当て、友人の登録・同期、迷子の検知地点の記録・取得を担当しました。データの保存には MongoDB を使いました。
+
+iOS アプリでは、Swift で通信やデータ管理、通知などの内部処理を実装しました。CoreBluetooth で Leafony との接続状態を監視し、CoreLocation で iBeacon を受信します。サーバーと同期した友人情報は SwiftData で端末に保存し、受信したビーコンとの照合に使います。友人とのすれ違いや見守り中の接続切断は UserNotifications で通知します。
+
+#### 掲載資料と関連コード
+
+- [ナノコンハンドブック 第 6 版（11 ページ）](https://www.mcpc-jp.org/pdf/nanoconhandbook6han_20250401.pdf#page=13)
+- [サーバーのソースコード](https://github.com/nanocom2024/nanoRelation_Server)
+- [iOS アプリのソースコード](https://github.com/nanocom2024/nanoRelation_ios)
+- [Leafony 用のソースコード](https://github.com/nanocom2024/nanoRelation_Device)
