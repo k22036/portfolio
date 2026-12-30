@@ -4,6 +4,7 @@ title: "InfoFlow Mobile｜分散型 IoT 基盤の iOS 対応（卒業研究）"
 category: team-dev
 order: 4
 summary: "分散型 IoT 基盤 InfoFlow を iOS に拡張するため、Swift でフロー実行エンジンと処理定義の同期機能を実装しました。"
+research: true
 ---
 
 本研究では、分散型 IoT 基盤「InfoFlow」を iOS に拡張するため、「InfoFlow Mobile」を設計・実装しました。iPhone は InfoFlow のノードとして動作し、端末で取得した位置情報などを配信できるほか、他のノードからデータを受信できます。

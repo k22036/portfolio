@@ -28,9 +28,11 @@ const nifupotiProject = {
   screenshotAlt:
     "一戸建てかマンションかを選ぶ質問画面。回線の提供情報と残りの質問数を表示",
 } as const;
+const infoFlowTitle = "InfoFlow Mobile｜分散型 IoT 基盤の iOS 対応（卒業研究）";
 const expectedFeaturedOrder = [
   "課題の締切を管理する Web アプリ",
   nifupotiProject.title,
+  "教室の使用状況を確認できるアプリケーション",
 ] as const;
 const privateProjectTitle = "PDFの結合，抽出ができるアプリケーション";
 
@@ -98,6 +100,17 @@ test("opens the linked project from the home page", async ({ page }) => {
   await category
     .project(nifupotiProject.title)
     .expectScreenshotLoaded(nifupotiProject.screenshotAlt);
+});
+
+test("opens InfoFlow Mobile from the home page research section", async ({
+  page,
+}) => {
+  const home = new HomePage(page);
+  const category = new CategoryPage(page);
+  await home.goto();
+  await home.openResearchProject(infoFlowTitle);
+  await category.expectHeadingVisible(teamDevelopment.title);
+  await expect(page.getByRole("heading", { name: "研究背景" })).toBeVisible();
 });
 
 test("opens a public project with the keyboard and loads its screenshot", async ({
