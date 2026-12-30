@@ -1,9 +1,9 @@
 ---
 
-title: "選択項目のvalueの合計を表示するプログラム"
+title: "選択した項目の合計を表示するフォーム"
 category: small-program
 order: 1
-summary: "フォームで選んだ項目の値をリアルタイムに集計する JavaScript のプログラム。"
+summary: "選択した項目に設定された数値を合計し、選択が変わるたびに表示を更新します。"
 repository: "https://github.com/k22036/calc-sum-form"
 screenshots:
 
@@ -14,8 +14,9 @@ screenshots:
 
 #### 使用技術
 
-- 言語: JavaScript
+- JavaScript、jQuery
+- GitHub Pages（公開先）
 
-選択項目のvalueの値の和を動的にリアルタイムに計算して表示するプログラムである．質問，選択肢はhtmlのフォーマットに従っていれば，要素を追加するだけで動く．
+フォームの選択が変わるたびに、選択された項目の `value` 属性を数値として合計し、画面に表示します。
 
-このプログラムは，GitHub Pagesを使ってデプロイしている．GitHub Pagesが便利であることを知った．また，JavaScriptはjQueryを使っている．
+既存の HTML の構造に沿って要素を追加するだけで、質問や選択肢を増やせます。
