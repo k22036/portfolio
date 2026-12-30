@@ -6,6 +6,9 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 
 const base = import.meta.env.BASE_URL;
 const projects = await getCollection("projects");
+const researchProjects = projects
+  .filter((project) => project.data.research)
+  .sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const featured = projects
   .filter((project) => project.data.featured !== undefined)
   .sort(
@@ -54,6 +57,24 @@ const featured = projects
       })}
     </ul>
   </section>
+
+  {researchProjects.length > 0 && (
+    <section
+      class="shell border-line-strong my-10 border-t pt-5 md:my-14"
+      aria-labelledby="research-title"
+    >
+      <h2 class="mb-2 md:mb-5 md:text-3xl" id="research-title">
+        研究
+      </h2>
+      <ul class="divide-line grid max-w-3xl divide-y">
+        {researchProjects.map((project) => (
+          <li class="py-4 md:py-2">
+            <FeaturedProject project={project} showCategory={false} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {featured.length > 0 && (
     <section

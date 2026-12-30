@@ -13,6 +13,7 @@ export const collections = {
         order: z.number().int().positive(),
         summary: z.string().min(1).optional(),
         featured: z.number().int().positive().optional(),
+        research: z.boolean().optional(),
         repository: z.url({ protocol: /^https$/ }).optional(),
         screenshots: z
           .array(z.object({ image: image(), alt: z.string().min(1) }))

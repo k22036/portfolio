@@ -5,9 +5,10 @@ import { categories } from "../categories";
 
 interface Props {
   project: CollectionEntry<"projects">;
+  showCategory?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, showCategory = true } = Astro.props;
 const { category, screenshots, summary, title } = project.data;
 const categoryTitle = categories.find(({ slug }) => slug === category)?.title;
 const screenshot = screenshots.at(-1);
@@ -16,7 +17,9 @@ const href = `${import.meta.env.BASE_URL}${category}/#project-${project.id}`;
 
 <a class="project-link flex items-start gap-3 md:flex-col" href={href}>
   <div>
-    <p class="text-accent text-xs font-semibold">{categoryTitle}</p>
+    {showCategory && (
+      <p class="text-accent text-xs font-semibold">{categoryTitle}</p>
+    )}
     <h3 class="project-title text-balance">{title}</h3>
     {summary && (
       <p class="text-muted mt-1 text-sm leading-relaxed">{summary}</p>

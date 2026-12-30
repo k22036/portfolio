@@ -4,8 +4,13 @@ export const homePath = "./";
 
 const pageHeadingLevel = 1;
 const projectsTitle = "プロジェクト";
+const researchTitle = "研究";
 const featuredTitle = "ピックアップ";
-const homeSectionTitles = [projectsTitle, featuredTitle] as const;
+const homeSectionTitles = [
+  projectsTitle,
+  researchTitle,
+  featuredTitle,
+] as const;
 
 export class HomePage {
   private readonly page: Page;
@@ -46,26 +51,32 @@ export class HomePage {
   }
 
   async expectFeaturedOrder(titles: readonly string[]) {
-    const headings = this.featuredSection()
+    const headings = this.section(featuredTitle)
       .getByRole("link")
       .getByRole("heading");
-    for (const [position, title] of titles.entries()) {
-      await expect(headings.nth(position)).toHaveText(title);
-    }
+    await expect(headings).toHaveText([...titles]);
   }
 
   openFeaturedProject(title: string) {
+    return this.openProject(featuredTitle, title);
+  }
+
+  openResearchProject(title: string) {
+    return this.openProject(researchTitle, title);
+  }
+
+  private openProject(sectionTitle: string, title: string) {
     const heading = this.page.getByRole("heading", {
       name: title,
       exact: true,
     });
-    return this.featuredSection()
+    return this.section(sectionTitle)
       .getByRole("link")
       .filter({ has: heading })
       .click();
   }
 
-  private featuredSection() {
-    return this.page.getByRole("region", { name: featuredTitle, exact: true });
+  private section(title: string) {
+    return this.page.getByRole("region", { name: title, exact: true });
   }
 }
